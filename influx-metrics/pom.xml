@@ -15,7 +15,6 @@
       <version>8.0.0</version>
       <scope>provided</scope>
     </dependency>
-    <!-- Replace temperature-api with MQTT -->
     <dependency>
       <groupId>org.eclipse.paho</groupId>
       <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
@@ -39,9 +38,7 @@
             <Bundle-Activator>com.boyan.influx.InfluxActivator</Bundle-Activator>
             <Embed-Dependency>*;scope=compile|runtime</Embed-Dependency>
             <Embed-Transitive>true</Embed-Transitive>
-            <!-- Exclude embedded dependencies from imports, but explicitly import OSGi framework packages -->
-            <Import-Package>!com.influxdb.*,javax.net,javax.net.ssl,org.osgi.framework*;sun.misc;resolution:=optional</Import-Package>
-            <_noimport>com.influxdb.*;org.eclipse.paho*</_noimport>
+            <Import-Package>!com.influxdb.*,!org.eclipse.paho.*,!android.*,!dalvik.*,!kotlinx.*,!org.bouncycastle.*, !org.conscrypt.*,!org.openjsse.*,!sun.security.*,javax.net,javax.net.ssl,org.osgi.framework*;sun.misc;resolution:=optional,*</Import-Package>
           </instructions>
         </configuration>
       </plugin>
