@@ -1,31 +1,65 @@
 package com.boyan.influx;
 
+import java.time.Instant;
+
+import org.eclipse.paho.client.mqttv3.MqttClient;
+import org.osgi.framework.BundleActivator;
+import org.osgi.framework.BundleContext;
+
 import com.influxdb.client.InfluxDBClient;
 import com.influxdb.client.InfluxDBClientFactory;
 import com.influxdb.client.WriteApiBlocking;
 import com.influxdb.client.domain.WritePrecision;
 import com.influxdb.client.write.Point;
-import java.time.Instant;
-import org.eclipse.paho.client.mqttv3.MqttClient;
-import org.osgi.framework.BundleActivator;
-import org.osgi.framework.BundleContext;
 
 public class InfluxActivator implements BundleActivator {
   private InfluxDBClient influxDB;
   private WriteApiBlocking writeApi;
   private MqttClient mqttClient;
+  private final String influxUrl;
+  private final String mqttUrl;
+  private final String token;
+  private final String org;
+  private final String bucket;
+
+  public InfluxActivator() {
+    this.influxUrl = "http://localhost:8086";
+    this.mqttUrl = "tcp://localhost:1883";
+    this.token = "myToken";
+    this.org = "boyan";
+    this.bucket = "telemetry";
+  }
+
+  public InfluxActivator(
+      String influxUrl, String mqttUrl, String token, String org, String bucket) {
+    this.influxUrl = influxUrl;
+    this.mqttUrl = mqttUrl;
+    this.token = token;
+    this.org = org;
+    this.bucket = bucket;
+  }
+
+  protected InfluxDBClient createInfluxDBClient() {
+    return InfluxDBClientFactory.create(influxUrl, token.toCharArray(), org, bucket);
+  }
+
+  protected MqttClient createMqttClient() throws Exception {
+    return new MqttClient(mqttUrl, "influx-metrics");
+  }
 
   @Override
   public void start(BundleContext context) throws Exception {
-    influxDB =
-        InfluxDBClientFactory.create(
-            "http://localhost:8086", "myToken".toCharArray(), "boyan", "telemetry");
+    influxDB = createInfluxDBClient();
+    if (influxDB == null) {
+      System.err.println("[InfluxDBClient] Failed to connect to influxDB.");
+      return;
+    }
 
     writeApi = influxDB.getWriteApiBlocking();
 
     System.out.println("[InfluxDBClient] Connected to influxDB.");
 
-    mqttClient = new MqttClient("tcp://localhost:1883", "influx-metrics");
+    mqttClient = createMqttClient();
     mqttClient.connect();
     System.out.println("[MqttClient] Connected to mqtt broker.");
 
