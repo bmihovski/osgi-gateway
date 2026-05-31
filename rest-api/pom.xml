@@ -32,6 +32,7 @@
         <configuration>
           <instructions>
             <Bundle-Activator>com.boyan.rest.RestActivator</Bundle-Activator>
+            <Import-Package>!com.sun.net.httpserver, *</Import-Package>
             <Embed-Dependency>org.eclipse.paho.client.mqttv3</Embed-Dependency>
           </instructions>
         </configuration>
