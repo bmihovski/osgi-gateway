@@ -6,7 +6,7 @@
     <artifactId>gateway</artifactId>
     <version>1.0.0</version>
   </parent>
-  <artifactId>modbus-adapter</artifactId>
+  <artifactId>modbus-server</artifactId>
   <packaging>bundle</packaging>
   <dependencies>
     <dependency>
@@ -16,19 +16,26 @@
       <scope>provided</scope>
     </dependency>
     <dependency>
-      <groupId>com.boyan</groupId>
-      <artifactId>temperature-api</artifactId>
-      <version>1.0.0</version>
-    </dependency>
-    <dependency>
-      <groupId>com.boyan</groupId>
-      <artifactId>device-command-api</artifactId>
-      <version>1.0.0</version>
-    </dependency>
-    <dependency>
       <groupId>com.ghgande</groupId>
       <artifactId>j2mod</artifactId>
       <version>3.3.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.eclipse.paho</groupId>
+      <artifactId>org.eclipse.paho.client.mqttv3</artifactId>
+      <version>1.2.5</version>
+    </dependency>
+    <dependency>
+      <groupId>com.boyan</groupId>
+      <artifactId>temperature-api</artifactId>
+      <version>1.0.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.boyan</groupId>
+      <artifactId>modbus-client</artifactId>
+      <version>1.0.0</version>
+      <scope>test</scope>
     </dependency>
   </dependencies>
   <build>
@@ -40,8 +47,8 @@
         <extensions>true</extensions>
         <configuration>
           <instructions>
-            <Bundle-Activator>com.boyan.modbus.ModbusActivator</Bundle-Activator>
-            <Import-Package> org.osgi.framework, com.boyan.temperature.api, com.boyan.command.api, org.slf4j, org.slf4j.helpers, org.slf4j.spi, !android.*, !com.android.*, *</Import-Package>
+            <Bundle-Activator>com.boyan.modbus.server.ModbusServerActivator</Bundle-Activator>
+            <Import-Package>org.osgi.framework, org.slf4j, org.slf4j.helpers, org.slf4j.spi, !android.*, !com.android.*, *</Import-Package>
             <Embed-Dependency>*;scope=compile|runtime;inline=false;!jSerialComm</Embed-Dependency>
             <Embed-Transitive>true</Embed-Transitive>
           </instructions>

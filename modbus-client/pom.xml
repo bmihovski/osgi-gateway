@@ -6,7 +6,7 @@
     <artifactId>gateway</artifactId>
     <version>1.0.0</version>
   </parent>
-  <artifactId>temperature-consumer</artifactId>
+  <artifactId>modbus-client</artifactId>
   <packaging>bundle</packaging>
   <dependencies>
     <dependency>
@@ -20,6 +20,11 @@
       <artifactId>temperature-api</artifactId>
       <version>1.0.0</version>
     </dependency>
+    <dependency>
+      <groupId>com.ghgande</groupId>
+      <artifactId>j2mod</artifactId>
+      <version>3.3.0</version>
+    </dependency>
   </dependencies>
   <build>
     <plugins>
@@ -30,8 +35,9 @@
         <extensions>true</extensions>
         <configuration>
           <instructions>
-            <Bundle-Activator>com.boyan.consumer.TemperatureConsumerActivator</Bundle-Activator>
-            <Import-Package>org.osgi.framework, com.boyan.temperature.api</Import-Package>
+            <Bundle-Activator>com.boyan.modbus.client.ModbusClientActivator</Bundle-Activator>
+            <Import-Package>org.osgi.framework, com.boyan.temperature.api, org.slf4j, org.slf4j.helpers, org.slf4j.spi, !android.*, !com.android.*, *</Import-Package>
+            <Embed-Dependency>*;scope=compile|runtime;inline=false;!jSerialComm</Embed-Dependency>
           </instructions>
         </configuration>
       </plugin>

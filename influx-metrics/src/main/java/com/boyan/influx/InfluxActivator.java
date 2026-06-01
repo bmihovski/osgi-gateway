@@ -76,7 +76,6 @@ public class InfluxActivator implements BundleActivator {
                     .time(Instant.now(), WritePrecision.NS);
             writeApi.writePoint(point);
             System.out.println("[InfluxMetrics] Wrote temperature: " + temperature);
-            // Reflectively create Point and write
           } catch (NumberFormatException e) {
             System.err.println("[InfluxMetrics] Invalid payload: " + payload);
           } catch (Exception e) {

@@ -35,3 +35,11 @@
 /temperature-consumer/.settings
 /temperature-consumer/target
 /.idea
+/modbus-client/.settings
+/modbus-client/.classpath
+/modbus-client/.project
+/modbus-client/target
+/modbus-server/.classpath
+/modbus-server/.project
+/modbus-server/.settings
+/modbus-server/target
