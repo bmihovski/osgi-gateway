@@ -8,6 +8,10 @@ import org.osgi.framework.BundleContext;
 import com.ghgande.j2mod.modbus.facade.ModbusTCPMaster;
 import com.ghgande.j2mod.modbus.procimg.InputRegister;
 
+/**
+ * OSGi bundle activator that bridges Modbus TCP reads to MQTT, periodically publishing the
+ * temperature register value to a topic.
+ */
 public class ModbusServerActivator implements BundleActivator {
 
   private ModbusTCPMaster master;

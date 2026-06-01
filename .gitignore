@@ -43,3 +43,6 @@
 /modbus-server/.project
 /modbus-server/.settings
 /modbus-server/target
+/features/.project
+/features/.settings/org.eclipse.core.resources.prefs
+/features/.settings/org.eclipse.m2e.core.prefs

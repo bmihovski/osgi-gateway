@@ -10,6 +10,10 @@ import org.osgi.framework.BundleContext;
 
 import com.sun.net.httpserver.HttpServer;
 
+/**
+ * OSGi bundle activator that subscribes to MQTT temperature updates and exposes the latest value
+ * through a simple HTTP JSON endpoint.
+ */
 public class RestActivator implements BundleActivator {
 
   private HttpServer server;

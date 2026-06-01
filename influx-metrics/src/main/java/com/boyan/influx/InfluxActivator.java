@@ -12,9 +12,12 @@ import com.influxdb.client.WriteApiBlocking;
 import com.influxdb.client.domain.WritePrecision;
 import com.influxdb.client.write.Point;
 
+/**
+ * OSGi bundle activator that subscribes to MQTT temperature updates and writes them to InfluxDB.
+ */
 public class InfluxActivator implements BundleActivator {
   private InfluxDBClient influxDB;
-  private WriteApiBlocking writeApi;
+
   private MqttClient mqttClient;
   private final String influxUrl;
   private final String mqttUrl;
@@ -49,6 +52,7 @@ public class InfluxActivator implements BundleActivator {
 
   @Override
   public void start(BundleContext context) throws Exception {
+    WriteApiBlocking writeApi;
     influxDB = createInfluxDBClient();
     if (influxDB == null) {
       System.err.println("[InfluxDBClient] Failed to connect to influxDB.");

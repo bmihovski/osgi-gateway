@@ -10,6 +10,10 @@ import com.ghgande.j2mod.modbus.procimg.SimpleRegister;
 import com.ghgande.j2mod.modbus.slave.ModbusSlave;
 import com.ghgande.j2mod.modbus.slave.ModbusSlaveFactory;
 
+/**
+ * OSGi bundle activator that starts a Modbus TCP slave simulator and updates its first register
+ * with the latest temperature value.
+ */
 public class ModbusClientActivator implements BundleActivator {
 
   private ModbusSlave slave;
