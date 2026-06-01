@@ -16,7 +16,7 @@
     <module>modbus-server</module>
     <module>influx-metrics</module>
     <module>rest-api</module>
-    <!-- <module>features</module> -->
+    <module>features</module>
   </modules>
   <dependencies>
     <dependency>

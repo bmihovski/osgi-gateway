@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0                              http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>com.boyan</groupId>
+    <artifactId>gateway</artifactId>
+    <version>1.0.0</version>
+  </parent>
+  <artifactId>gateway-features</artifactId>
+  <packaging>feature</packaging>
+  <name>Gateway Karaf Features</name>
+  <dependencies>
+    <dependency>
+      <groupId>com.boyan</groupId>
+      <artifactId>temperature-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.boyan</groupId>
+      <artifactId>modbus-client</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.boyan</groupId>
+      <artifactId>modbus-server</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.boyan</groupId>
+      <artifactId>influx-metrics</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>com.boyan</groupId>
+      <artifactId>rest-api</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.karaf.tooling</groupId>
+        <artifactId>karaf-maven-plugin</artifactId>
+        <version>4.4.11</version>
+        <extensions>true</extensions>
+        <configuration>
+          <startLevel>80</startLevel>
+          <aggregateFeatures>true</aggregateFeatures>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+</project>

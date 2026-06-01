@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<features name="gateway-features" xmlns="http://karaf.apache.org/xmlns/features/v1.6.0">
+  <feature description="All Gateway bundles" name="gateway-all" version="${project.version}">
+    <bundle>mvn:com.boyan/temperature-api/${project.version}</bundle>
+    <bundle>mvn:com.boyan/modbus-client/${project.version}</bundle>
+    <bundle>mvn:com.boyan/influx-metrics/${project.version}</bundle>
+    <bundle>mvn:com.boyan/rest-api/${project.version}</bundle>
+    <bundle>mvn:com.boyan/modbus-server/${project.version}</bundle>
+  </feature>
+</features>
