@@ -48,9 +48,8 @@
         <configuration>
           <instructions>
             <Bundle-Activator>com.boyan.modbus.server.ModbusServerActivator</Bundle-Activator>
-            <Import-Package>org.osgi.framework, org.slf4j, org.slf4j.helpers, org.slf4j.spi, !android.*, !com.android.*, *</Import-Package>
+            <Import-Package>org.osgi.framework, org.slf4j, org.slf4j.helpers, org.slf4j.spi, !com.fasterxml.*, !org.conscrypt.*, !sun.nio.*, !org.mockito.*, !com.google.*, !jdk.internal.*, !net.bytebuddy.*, !android.*, !com.android.*, !com.fazecast.jSerialComm.*, !com.github.dockerjava.*, !org.hamcrest.*, !org.influxdb.*, !org.junit.*, !org.objenesis.*, !org.opentest4j.*, !org.testcontainers.*, *</Import-Package>
             <Embed-Dependency>*;scope=compile|runtime;inline=false;!jSerialComm</Embed-Dependency>
-            <Embed-Transitive>true</Embed-Transitive>
           </instructions>
         </configuration>
       </plugin>

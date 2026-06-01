@@ -12,11 +12,8 @@
   </properties>
   <modules>
     <module>temperature-api</module>
-    <module>device-command-api</module>
     <module>modbus-client</module>
     <module>modbus-server</module>
-    <module>mqtt-command-handler</module>
-    <module>mqtt-gateway</module>
     <module>influx-metrics</module>
     <module>rest-api</module>
     <!-- <module>features</module> -->

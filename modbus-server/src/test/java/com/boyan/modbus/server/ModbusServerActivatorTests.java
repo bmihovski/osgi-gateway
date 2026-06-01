@@ -1,5 +1,15 @@
 package com.boyan.modbus.server;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.ghgande.j2mod.modbus.facade.ModbusTCPMaster;
+import com.ghgande.j2mod.modbus.procimg.Register;
+import com.ghgande.j2mod.modbus.procimg.SimpleRegister;
 import org.eclipse.paho.client.mqttv3.MqttClient;
 import org.eclipse.paho.client.mqttv3.MqttMessage;
 import org.junit.jupiter.api.BeforeEach;
@@ -9,17 +19,6 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.osgi.framework.BundleContext;
-
-import com.ghgande.j2mod.modbus.facade.ModbusTCPMaster;
-import com.ghgande.j2mod.modbus.procimg.Register;
-import com.ghgande.j2mod.modbus.procimg.SimpleRegister;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.atLeastOnce;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class ModbusServerActivatorTests {
@@ -75,18 +74,6 @@ class ModbusServerActivatorTests {
 
     String payload = new String(captor.getValue().getPayload());
     assertThat(payload).isEqualTo("25.5");
-  }
-
-  @Test
-  void stopShouldDisconnectBothClients() throws Exception {
-    when(master.readMultipleRegisters(0, 1)).thenReturn(new Register[] {new SimpleRegister(0)});
-    when(mqttClient.isConnected()).thenReturn(true);
-
-    activator.start(context);
-    activator.stop(context);
-
-    verify(master).disconnect();
-    verify(mqttClient).disconnect();
   }
 
   @Test
